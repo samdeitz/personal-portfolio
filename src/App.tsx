@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { ThemeProvider } from "./context/ThemeProvider";
 import { TerminalProvider } from "./context/TerminalContext";
 import { AppProvider } from "./context/AppProvider";

@@ -5,6 +5,7 @@ import {
   SiDocker,
   SiFigma,
   SiFramer,
+  SiGithubactions,
   SiGoogleanalytics,
   SiGooglesearchconsole,
   SiGradle,
@@ -85,6 +86,18 @@ export const technologies = {
   },
 
   "AWS EC2": {
+    Icon: FaAws,
+    href: undefined,
+  },
+  "GitHub Actions": {
+    Icon: SiGithubactions,
+    href: undefined,
+  },
+  "Amazon ECR": {
+    Icon: FaAws,
+    href: undefined,
+  },
+  "AWS Systems Manager": {
     Icon: FaAws,
     href: undefined,
   },

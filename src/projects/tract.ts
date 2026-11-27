@@ -14,15 +14,25 @@ const tract = {
   desktopImageSrc: "tract.jpg",
   metadata: {
     summary:
-      "A full-stack rebuild of trACT Software's marketing website, CMS, analytics experience, and account-management tools. I worked across frontend development, Payload CMS architecture, analytics integrations, and AWS infrastructure while helping move the client away from Wix.",
-    status: "Finalizing",
-    links: [],
+      "A fully deployed rebuild of trACT Software's marketing website, CMS, analytics experience, and account-management tools at tractsoftware.ca. I worked across frontend development, Payload CMS architecture, analytics consent, and an automated Docker deployment pipeline on AWS while helping move the client away from Wix.",
+    status: "Deployed",
+    links: [
+      {
+        label: "tractsoftware.ca",
+        href: "https://tractsoftware.ca",
+        icon: "open",
+      },
+    ],
     technologies: [
       "React",
       "Next.js",
       "TypeScript",
       "Tailwind CSS",
       "Payload CMS",
+      "GitHub Actions",
+      "Docker",
+      "Amazon ECR",
+      "AWS Systems Manager",
       "AWS EC2",
       "Amazon RDS",
       "Amazon S3",
@@ -42,7 +52,7 @@ const tract = {
       eyebrow: "trACT Software / Web platform",
       headline: "From a website builder to a custom platform.",
       summary:
-        "Rebuilding the marketing website, editable content, and analytics tools behind trACT’s web platform.",
+        "A custom marketing website, editable content, and analytics tools, fully deployed on AWS and live at tractsoftware.ca.",
       image: {
         type: "figure",
         src: tractBanner,
@@ -126,7 +136,7 @@ const tract = {
                 type: "prose",
                 paragraphs: [
                   "I designed 13 Payload CMS collections for content including blog posts, FAQs, pricing, SEO metadata, and images. The goal was to move that content out of hardcoded files and into the team’s hands.",
-                  "The storage architecture uses the client’s existing Amazon RDS infrastructure for CMS data, with images designed to live in Amazon S3.",
+                  "The storage architecture uses the client’s existing Amazon RDS infrastructure for CMS data, with images and collected analytics data stored in an Amazon S3 bucket.",
                 ],
               },
               {
@@ -189,6 +199,13 @@ const tract = {
             type: "prose",
             paragraphs: [
               "I researched alternatives and combined Microsoft Clarity, Google Analytics, and Google Search Console into a custom dashboard. Their rate limits shaped the design: collect data on a daily schedule, store it in S3, and let the dashboard use that stored data.",
+            ],
+          },
+          {
+            type: "prose",
+            title: "A choice before tracking",
+            paragraphs: [
+              "I added controls to accept or reject analytics cookies. First-party cookies remember each visitor’s consent preference, so analytics tracking follows their choice.",
             ],
           },
           {
@@ -265,9 +282,58 @@ const tract = {
           "Leaving Wix also meant replacing the analytics experience the client relied on.",
       },
       {
+        id: "deployment",
+        label: "Live on AWS",
+        eyebrow: "04 / Deployment",
+        title: "From a push to a live site.",
+        intro:
+          "The platform is fully deployed at tractsoftware.ca, with an automated pipeline connecting GitHub to AWS.",
+        blocks: [
+          {
+            type: "prose",
+            paragraphs: [
+              "A push to main triggers a GitHub Actions workflow that builds a Docker image of the site and pushes it to Amazon Elastic Container Registry (ECR). The workflow then sends a command through AWS Systems Manager (SSM) to the EC2 instance, which pulls the image from ECR and recreates the running container.",
+            ],
+          },
+          {
+            type: "flow",
+            label: "AWS deployment pipeline",
+            items: [
+              {
+                label: "01 / Trigger",
+                title: "Push to main",
+                text: "Start the GitHub Actions workflow",
+              },
+              {
+                label: "02 / Build",
+                title: "Docker image",
+                text: "Build the site into a container image",
+              },
+              {
+                label: "03 / Publish",
+                title: "Amazon ECR",
+                text: "Push the image to the container registry",
+              },
+              {
+                label: "04 / Deploy",
+                title: "SSM → EC2",
+                text: "Run a command to pull the image and recreate the container",
+              },
+            ],
+          },
+          {
+            type: "prose",
+            title: "Storage behind the platform",
+            paragraphs: [
+              "Amazon S3 stores images and collected analytics data, while Amazon RDS stores the CMS data. These services keep the platform’s stored content separate from the application container as new versions are deployed.",
+            ],
+          },
+        ],
+      },
+      {
         id: "decisions",
         label: "The decisions behind it",
-        eyebrow: "04 / Bringing it together",
+        eyebrow: "05 / Bringing it together",
         title: "The decisions behind the build.",
         blocks: [
           {
@@ -284,6 +350,14 @@ const tract = {
               {
                 title: "Integrations shaped by constraints",
                 text: "A daily analytics pipeline accounts for the services’ rate limits.",
+              },
+              {
+                title: "Analytics with visitor choice",
+                text: "First-party cookies remember whether visitors accept or reject analytics tracking.",
+              },
+              {
+                title: "A repeatable path to production",
+                text: "GitHub Actions, Docker, ECR, and SSM carry each push to main through to the live EC2 container.",
               },
             ],
           },
